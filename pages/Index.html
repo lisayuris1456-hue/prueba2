@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grifo Auval | Combustibles, GLP/GNV y Gestión de Flotas en Lima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/Styles.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="brand">
+        <span class="brand-icon" aria-hidden="true">GA</span>
+        <span>Grifo Auval</span>
+        <span class="brand-badge">Red Lima 24/7</span>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" type="button"
+              aria-label="Abrir menú de navegación" aria-expanded="false"
+              aria-controls="navLinks navActions">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="navLinks" class="nav-links" aria-label="Flujos principales">
+        <a href="#flujo-rutas">Rutas y Surtidores</a>
+        <a href="#flujo-eyesfree">Atención Rápida y SOS</a>
+        <a href="#flujo-comunidad">Precios y Estaciones</a>
+        <a href="#flujo-municipal">Portal Corporativo</a>
+      </nav>
+
+      <div id="navActions" class="nav-actions">
+        <button id="btnModoDiscreto" class="btn-outline-light" type="button" aria-pressed="false">
+          Modo Nocturno: OFF
+        </button>
+        <a href="#flujo-rutas" class="btn-primary btn-sm">Cotizar Carga</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <section id="flujo-rutas" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill-tag pill-red">Flujo 1 · Planificador de Abastecimiento (HU 01–08)</span>
+          <h1>Abastece tu vehículo o flota en Lima con combustible certificado y sin colas</h1>
+          <p class="hero-subtitle">
+            Plataforma de estaciones Grifo Auval enfocada en Gasohol Premium/Regular, Diésel B5, GLP y GNV con atención rápida en pista y pago digital.
+          </p>
+
+          <div class="card planner-card">
+            <div class="planner-inputs">
+              <div class="form-group">
+                <label for="selectOrigen">Punto de Partida (HU-01)</label>
+                <select id="selectOrigen">
+                  <option value="miraflores">Óvalo de Miraflores (Av. Arequipa)</option>
+                  <option value="sanisidro">Centro Financiero (San Isidro)</option>
+                  <option value="pueblolibre">Plaza Bolívar (Pueblo Libre)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="selectDestino">Estación Grifo Auval Destino (HU-01)</label>
+                <select id="selectDestino">
+                  <option value="upc">Estación Auval Surco (Av. Primavera / UPC)</option>
+                  <option value="centro">Estación Auval Cercado (Av. Garcilaso)</option>
+                  <option value="sanborja">Estación Auval San Borja (Av. Aviación)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Preferencias de combustible y servicio">
+              <label class="chip-check">
+                <input type="checkbox" id="chkSegregada" checked />
+                <span>Gasohol Premium 95+ (HU-02)</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" id="chkSombra" checked />
+                <span>Surtidor GLP / GNV Rápido (HU-03)</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" id="chkIluminacion" />
+                <span>Atención Nocturna 24h (HU-04)</span>
+              </label>
+              <label class="chip-check">
+                <input type="checkbox" id="chkEvitarRiesgo" checked />
+                <span>Evitar horas punta (HU-05)</span>
+              </label>
+            </div>
+
+            <div id="rutaResultado" class="route-result" aria-live="polite">
+              <div class="route-header">
+                <div>
+                  <span class="badge badge-safe" id="rutaBadge">Surtidores Libres · 6 Islas</span>
+                  <h3 id="rutaTitulo">Av. Arequipa → Av. Angamos → Estación Auval Surco</h3>
+                </div>
+                <div class="route-metrics">
+                  <div><strong id="rutaTiempo">18 min</strong><span>Llegada</span></div>
+                  <div><strong id="rutaDistancia">7.8 km</strong><span>Distancia</span></div>
+                </div>
+              </div>
+              <p id="rutaDetalle" class="route-desc">
+                Estación con 6 islas activas, calibración certificada por Osinergmin y tienda Auval Market.
+              </p>
+              <div class="route-footer">
+                <button id="btnDescargarOffline" class="btn-secondary btn-sm" type="button">
+                  Guardar cupón y ruta offline (HU-08)
+                </button>
+                <span id="offlineStatus" class="status-text">Tarifa congelada por 2 horas al guardar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="media-frame">
+            <svg viewBox="0 0 960 460" width="100%" height="auto" role="img" aria-label="Panel visual de Estaciones Grifo Auval en Lima">
+              <defs>
+                <linearGradient id="auvalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0B2D6B"/>
+                  <stop offset="65%" stop-color="#144294"/>
+                  <stop offset="100%" stop-color="#C8102E"/>
+                </linearGradient>
+              </defs>
+              <rect width="960" height="460" rx="16" fill="url(#auvalGrad)"/>
+              <rect x="32" y="32" width="896" height="396" rx="12" fill="#FFFFFF" fill-opacity="0.97"/>
+              <rect x="32" y="32" width="896" height="64" rx="12" fill="#0B2D6B"/>
+              <circle cx="72" cy="64" r="16" fill="#C8102E"/>
+              <text x="102" y="70" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="20">GRIFO AUVAL · MONITOR DE PISTA Y COMBUSTIBLES</text>
+              <rect x="750" y="48" width="150" height="32" rx="16" fill="#C8102E"/>
+              <text x="825" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="13">EN VIVO · LIMA</text>
+
+              <!-- Tarjetas de precios -->
+              <rect x="60" y="122" width="195" height="125" rx="10" fill="#F4F7FC" stroke="#0B2D6B" stroke-width="2"/>
+              <text x="80" y="152" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="15">GASOHOL PREMIUM</text>
+              <text x="80" y="195" fill="#C8102E" font-family="Inter, sans-serif" font-weight="700" font-size="32">S/ 16.49</text>
+              <text x="80" y="224" fill="#1E293B" font-family="Inter, sans-serif" font-size="13">Por galón · Aditivo AuvalTech</text>
+
+              <rect x="275" y="122" width="195" height="125" rx="10" fill="#F4F7FC" stroke="#0B2D6B" stroke-width="2"/>
+              <text x="295" y="152" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="15">GASOHOL REGULAR</text>
+              <text x="295" y="195" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="32">S/ 14.89</text>
+              <text x="295" y="224" fill="#1E293B" font-family="Inter, sans-serif" font-size="13">Por galón · Alto rendimiento</text>
+
+              <rect x="490" y="122" width="195" height="125" rx="10" fill="#F4F7FC" stroke="#0B2D6B" stroke-width="2"/>
+              <text x="510" y="152" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="15">DIÉSEL B5 S-50</text>
+              <text x="510" y="195" fill="#C8102E" font-family="Inter, sans-serif" font-weight="700" font-size="32">S/ 15.19</text>
+              <text x="510" y="224" fill="#1E293B" font-family="Inter, sans-serif" font-size="13">Ultra bajo azufre · Flotas</text>
+
+              <rect x="705" y="122" width="195" height="125" rx="10" fill="#F4F7FC" stroke="#C8102E" stroke-width="2"/>
+              <text x="725" y="152" fill="#C8102E" font-family="Inter, sans-serif" font-weight="700" font-size="15">GLP / GNV AUTOMOTRIZ</text>
+              <text x="725" y="195" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="32">S/ 7.35</text>
+              <text x="725" y="224" fill="#1E293B" font-family="Inter, sans-serif" font-size="13">Carga rápida · Alta presión</text>
+
+              <!-- Barra inferior de estado -->
+              <rect x="60" y="272" width="840" height="130" rx="10" fill="#0B2D6B"/>
+              <text x="85" y="308" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="17">ESTADO DE ISLAS EN ESTACIÓN AUVAL SURCO:</text>
+              <rect x="85" y="328" width="250" height="50" rx="8" fill="#FFFFFF"/>
+              <text x="210" y="358" text-anchor="middle" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="14">ISLA 1-2: GASOHOL LIBRE</text>
+              <rect x="355" y="328" width="250" height="50" rx="8" fill="#C8102E"/>
+              <text x="480" y="358" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14">ISLA 3-4: GLP / GNV ACTIVO</text>
+              <rect x="625" y="328" width="250" height="50" rx="8" fill="#FFFFFF"/>
+              <text x="750" y="358" text-anchor="middle" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="14">ISLA 5-6: FLOTA / DIÉSEL</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flujo-eyesfree" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-tag pill-blue">Flujo 2 · Atención Sin Bajar del Auto y Asistencia (HU 09–17)</span>
+          <h2>Despacho inteligente por voz, QR y asistencia en pista</h2>
+          <p>
+            Prueba cómo responde el sistema de Grifo Auval al ingresar a pista, solicitar factura electrónica o activar auxilio mecánico.
+          </p>
+        </div>
+
+        <div class="eyesfree-grid">
+          <div class="card">
+            <h3>Simulador de despacho en isla</h3>
+            <p class="card-sub">Selecciona una operación para ver la respuesta automática del surtidor:</p>
+
+            <div class="sim-buttons">
+              <button type="button" class="sim-btn sim-safe" data-evento="giro">
+                <strong>Ingreso a Isla 2 con lectura de placa (HU-09/10)</strong>
+                <span>Reconocimiento automático + preselección Gasohol Premium</span>
+              </button>
+
+              <button type="button" class="sim-btn sim-warn" data-evento="bache">
+                <strong>Solicitud de calibración y revisión de llantas (HU-11/12)</strong>
+                <span>Aviso al despachador + aire digital en 32 PSI</span>
+              </button>
+
+              <button type="button" class="sim-btn sim-danger" data-evento="bloqueo">
+                <strong>Alerta de seguridad / Fuga o sobrepresión GNV (HU-13/14)</strong>
+                <span>Corte automático de válvula + protocolo de seguridad</span>
+              </button>
+            </div>
+
+            <div id="monitorEyesFree" class="monitor-box monitor-idle" aria-live="polite">
+              <div class="monitor-top">
+                <span id="monitorEstadoBadge" class="badge badge-safe">Surtidor Listo</span>
+                <span id="monitorTimer" class="timer-pill">Respuesta: 0.0 s</span>
+              </div>
+              <p id="monitorMensaje">
+                Selecciona una operación arriba para simular la atención en Grifo Auval.
+              </p>
+              <div id="hapticBar" class="haptic-visualizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-cards">
+            <div class="card card-sos">
+              <div class="card-badge-row">
+                <span class="badge badge-danger">Auxilio Vial (HU-15 / HU-16)</span>
+              </div>
+              <h3>Botón SOS Grúa y Auxilio Auval</h3>
+              <p>
+                Envía tu ubicación GPS exacta a nuestra unidad de auxilio mecánico, cambio de batería o emergencias en ruta.
+              </p>
+              <div class="sos-controls">
+                <button id="btnSOS" class="btn-danger" type="button">Solicitar Auxilio (3 s)</button>
+                <span id="sosFeedback" class="sos-status" aria-live="polite">Estado: En espera</span>
+              </div>
+            </div>
+
+            <div class="card card-night">
+              <div class="card-badge-row">
+                <span class="badge badge-blue">Conducción Nocturna (HU-17)</span>
+              </div>
+              <h3>Modo Nocturno en Cabina</h3>
+              <p>
+                Reduce el resplandor de la pantalla dentro del vehículo cuando abasteces de madrugada en nuestras estaciones 24/7.
+              </p>
+              <button id="btnToggleNightCard" class="btn-primary btn-sm" type="button" aria-pressed="false">
+                Alternar Modo Nocturno en esta página
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flujo-comunidad" class="section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-tag pill-red">Flujo 3 · Reportes en Vivo y Red de Estaciones (HU 18–24)</span>
+          <h2>Disponibilidad en tiempo real y sedes Grifo Auval</h2>
+          <p>
+            Consulta el estado de colas, abastecimiento de GLP/GNV y servicios complementarios en cada sede.
+          </p>
+        </div>
+
+        <div class="community-grid">
+          <div class="card">
+            <h3>Reportes rápidos de conductores (HU 18–20)</h3>
+            <p class="card-sub">Publica una actualización instantánea desde tu vehículo:</p>
+
+            <div class="voice-actions">
+              <button type="button" class="btn-primary btn-sm voice-cmd" data-tipo="danger" data-texto="Cisterna descargando combustible en Auval Av. Brasil: demora de 10 min en isla Diésel.">
+                "Reportar descarga de cisterna"
+              </button>
+              <button type="button" class="btn-secondary btn-sm voice-cmd" data-tipo="warn" data-texto="Surtidor GNV operativo al 100% y sin cola en Auval San Borja.">
+                "Reportar GNV sin cola"
+              </button>
+              <button type="button" class="btn-outline-blue btn-sm voice-cmd" data-tipo="warn" data-texto="Promoción activa: lavado express gratis por carga mayor a S/ 80 en Auval Surco.">
+                "Reportar promo activa"
+              </button>
+            </div>
+
+            <div id="feedComunidad" class="feed-list" aria-live="polite">
+              <article class="feed-item feed-danger">
+                <div>
+                  <span class="badge badge-danger">Alta Demanda · Hace 4 min</span>
+                  <p>Hora punta en Auval Av. Arequipa cdra. 24: 4 autos en fila para GLP.</p>
+                </div>
+                <button type="button" class="btn-vote" data-votes="19">Confirmar (19)</button>
+              </article>
+
+              <article class="feed-item feed-warn">
+                <div>
+                  <span class="badge badge-blue">Disponible · Hace 9 min</span>
+                  <p>Isla de carga rápida y tienda Auval Market abiertas 24h en Av. Javier Prado.</p>
+                </div>
+                <button type="button" class="btn-vote" data-votes="12">Confirmar (12)</button>
+              </article>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="parking-header">
+              <div>
+                <h3>Estaciones Grifo Auval (HU 21–24)</h3>
+                <p class="card-sub">Filtra por tipo de combustible o servicio:</p>
+              </div>
+              <select id="filtroParqueo" aria-label="Filtrar estaciones Grifo Auval">
+                <option value="todos">Todas las sedes</option>
+                <option value="vigilado">Con GLP / GNV</option>
+                <option value="techado">Carwash y Minimarket</option>
+                <option value="gratuito">Atención Flotas 24h</option>
+              </select>
+            </div>
+
+            <div id="listaParqueos" class="parking-list" aria-live="polite">
+              <div class="parking-item" data-categoria="vigilado techado">
+                <div>
+                  <strong>Grifo Auval Surco - Av. Primavera</strong>
+                  <span>Gasohol 95/90 · GLP · Auval Market 24h y Carwash</span>
+                </div>
+                <span class="badge badge-safe">Abierto 24h</span>
+              </div>
+
+              <div class="parking-item" data-categoria="vigilado gratuito">
+                <div>
+                  <strong>Grifo Auval Miraflores - Av. Arequipa</strong>
+                  <span>Gasohol Premium · GNV Alta Presión · Atención Flotas</span>
+                </div>
+                <span class="badge badge-safe">Abierto 24h</span>
+              </div>
+
+              <div class="parking-item" data-categoria="vigilado techado">
+                <div>
+                  <strong>Grifo Auval San Isidro - Av. República de Panamá</strong>
+                  <span>Gasohol · Diésel B5 · Cambio de aceite y llantería</span>
+                </div>
+                <span class="badge badge-blue">Promo Club</span>
+              </div>
+
+              <div class="parking-item" data-categoria="gratuito">
+                <div>
+                  <strong>Grifo Auval Cercado - Av. Garcilaso de la Vega</strong>
+                  <span>Patio amplio para transporte pesado, Diésel y facturación corporativa</span>
+                </div>
+                <span class="badge badge-safe">Flotas 24h</span>
+              </div>
+            </div>
+            <p id="parqueoFeedback" class="status-text status-text-spaced" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flujo-municipal" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill-tag pill-blue">Flujo 4 · Control Corporativo y Flotas (HU 25–30)</span>
+          <h2>Métricas de despacho y auditoría de estaciones</h2>
+          <p>
+            Panel administrativo para supervisar consumo por sede, incidencias operativas y exportar reportes en CSV.
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-value text-red">-42%</span>
+            <strong>Tiempo en surtidor</strong>
+            <p>Reducción con pago QR y lectura automática de placa.</p>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value text-blue">18 Sedes</span>
+            <strong>Red Grifo Auval</strong>
+            <p>Estaciones interconectadas en Lima Metropolitana.</p>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value text-red">&lt; 3.5 min</span>
+            <strong>Despacho completo</strong>
+            <p>Tiempo promedio de carga y emisión de comprobante.</p>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value text-blue">99.4%</span>
+            <strong>Precisión volumétrica</strong>
+            <p>Surtidores auditados y certificados continuamente.</p>
+          </div>
+        </div>
+
+        <div class="municipal-grid">
+          <div class="card">
+            <div class="table-top">
+              <h3>Bitácora operativa de estaciones (HU 28–30)</h3>
+              <button id="btnExportarCSV" class="btn-primary btn-sm" type="button">
+                Exportar Reporte CSV (HU-30)
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Sede / Avenida</th>
+                    <th>Evento Operativo</th>
+                    <th>Prioridad</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#AU-201</td>
+                    <td>Cercado · Av. Garcilaso</td>
+                    <td>Mantenimiento preventivo compresor GNV Isla 4</td>
+                    <td><span class="badge badge-danger">Alta</span></td>
+                    <td>En proceso</td>
+                  </tr>
+                  <tr>
+                    <td>#AU-205</td>
+                    <td>Miraflores · Av. Arequipa</td>
+                    <td>Reabastecimiento cisterna Gasohol Premium 95+</td>
+                    <td><span class="badge badge-blue">Programada</span></td>
+                    <td>Completada</td>
+                  </tr>
+                  <tr>
+                    <td>#AU-209</td>
+                    <td>San Borja · Av. Aviación</td>
+                    <td>Calibración metrológica Osinergmin aprobada</td>
+                    <td><span class="badge badge-safe">Certificada</span></td>
+                    <td>Cerrada</td>
+                  </tr>
+                  <tr>
+                    <td>#AU-214</td>
+                    <td>Surco · Av. Primavera</td>
+                    <td>Actualización terminal POS sin contacto</td>
+                    <td><span class="badge badge-blue">Media</span></td>
+                    <td>Operativa</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p id="exportFeedback" class="status-text status-text-spaced" aria-live="polite"></p>
+          </div>
+
+          <div class="media-frame">
+            <svg viewBox="0 0 960 360" width="100%" height="auto" role="img" aria-label="Dashboard corporativo de red de estaciones Grifo Auval">
+              <rect width="960" height="360" rx="16" fill="#0B2D6B"/>
+              <rect x="24" y="24" width="912" height="312" rx="12" fill="#FFFFFF"/>
+              <text x="52" y="66" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="20">DASHBOARD CORPORATIVO · RED GRIFO AUVAL LIMA</text>
+              <line x1="52" y1="84" x2="908" y2="84" stroke="#E2E8F0" stroke-width="2"/>
+
+              <!-- Gráfico de barras tricolor Rojo, Azul, Blanco/Gris -->
+              <text x="52" y="116" fill="#1E293B" font-family="Inter, sans-serif" font-weight="600" font-size="14">Despacho Diario por Tipo de Combustible (Miles de Galones)</text>
+              
+              <rect x="52" y="140" width="540" height="32" rx="6" fill="#F1F5F9"/>
+              <rect x="52" y="140" width="440" height="32" rx="6" fill="#C8102E"/>
+              <text x="66" y="161" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="13">Gasohol Premium 95+ · 44,200 gal</text>
+
+              <rect x="52" y="186" width="540" height="32" rx="6" fill="#F1F5F9"/>
+              <rect x="52" y="186" width="380" height="32" rx="6" fill="#0B2D6B"/>
+              <text x="66" y="207" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="13">Diésel B5 S-50 Flotas · 38,150 gal</text>
+
+              <rect x="52" y="232" width="540" height="32" rx="6" fill="#F1F5F9"/>
+              <rect x="52" y="232" width="310" height="32" rx="6" fill="#C8102E"/>
+              <text x="66" y="253" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="13">GLP Automotriz · 31,000 gal</text>
+
+              <rect x="52" y="278" width="540" height="32" rx="6" fill="#F1F5F9"/>
+              <rect x="52" y="278" width="260" height="32" rx="6" fill="#0B2D6B"/>
+              <text x="66" y="299" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="13">GNV Compresión Rápida · 26,400 m³</text>
+
+              <!-- Tarjeta lateral resumen -->
+              <rect x="625" y="120" width="280" height="190" rx="12" fill="#F4F7FC" stroke="#0B2D6B" stroke-width="2"/>
+              <text x="648" y="155" fill="#0B2D6B" font-family="Inter, sans-serif" font-weight="700" font-size="16">CLUB AUVAL FLOTAS</text>
+              <text x="648" y="195" fill="#C8102E" font-family="Inter, sans-serif" font-weight="700" font-size="34">12,480</text>
+              <text x="648" y="220" fill="#1E293B" font-family="Inter, sans-serif" font-size="13">Vehículos afiliados activos</text>
+              <rect x="648" y="242" width="234" height="44" rx="8" fill="#0B2D6B"/>
+              <text x="765" y="269" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="13">Facturación Electrónica 100%</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand-footer">
+          <span class="brand-icon">GA</span>
+          <span>Grifo Auval</span>
+        </div>
+        <p class="footer-desc">
+          Energía confiable para Lima Metropolitana · Combustibles certificados, GLP, GNV y atención 24/7.
+        </p>
+      </div>
+
+      <div>
+        <h4>Servicios y Flotas</h4>
+        <ul class="team-list">
+          <li>Gasohol Premium 95+ y Regular</li>
+          <li>Diésel B5 S-50 para Transporte Pesado</li>
+          <li>GLP y GNV de Alta Presión</li>
+          <li>Tarjeta Corporativa Auval Flotas</li>
+          <li>Auval Market 24 Horas &amp; Carwash</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Navegación</h4>
+        <ul class="footer-links">
+          <li><a href="#flujo-rutas">Rutas y Surtidores</a></li>
+          <li><a href="#flujo-eyesfree">Atención Rápida y SOS</a></li>
+          <li><a href="#flujo-comunidad">Precios y Estaciones</a></li>
+          <li><a href="#flujo-municipal">Portal Corporativo</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/Main.js"></script>
+</body>
+</html>
